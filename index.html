@@ -1,0 +1,213 @@
+html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIÈCE CAR DZ - النموذج الأولي</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, sans-serif; }
+  body { background:#0f172a; color:#e2e8f0; min-height:100vh; padding:20px; }
+  .container { max-width:1100px; margin:0 auto; }
+  header { text-align:center; padding:25px 0; border-bottom:2px solid #1e293b; margin-bottom:25px; }
+  header h1 { font-size:2rem; color:#38bdf8; }
+  header p { color:#94a3b8; margin-top:8px; }
+  .tabs { display:flex; gap:10px; justify-content:center; margin-bottom:25px; flex-wrap:wrap; }
+  .tab { padding:12px 24px; background:#1e293b; border:none; color:#94a3b8; border-radius:10px; cursor:pointer; font-size:15px; font-weight:600; transition:.3s; }
+  .tab.active { background:#38bdf8; color:#0f172a; }
+  .tab:hover { background:#334155; }
+  .tab.active:hover { background:#38bdf8; }
+  .screen { display:none; }
+  .screen.active { display:block; }
+  .card { background:#1e293b; border-radius:15px; padding:20px; margin-bottom:15px; border:1px solid #334155; }
+  .card h3 { color:#38bdf8; margin-bottom:15px; font-size:1.1rem; }
+  .grid { display:grid; gap:12px; }
+  .grid-3 { grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); }
+  .stat { background:#0f172a; padding:18px; border-radius:10px; text-align:center; border:1px solid #334155; }
+  .stat .num { font-size:1.6rem; color:#22c55e; font-weight:bold; }
+  .stat .lbl { color:#94a3b8; font-size:.85rem; margin-top:5px; }
+  input, select { width:100%; padding:12px; background:#0f172a; border:1px solid #334155; border-radius:8px; color:#e2e8f0; font-size:14px; margin-bottom:12px; }
+  label { display:block; color:#94a3b8; font-size:13px; margin-bottom:6px; }
+  .btn { padding:12px 24px; background:#38bdf8; color:#0f172a; border:none; border-radius:8px; font-weight:bold; cursor:pointer; font-size:14px; transition:.3s; }
+  .btn:hover { background:#0ea5e9; }
+  .btn-success { background:#22c55e; }
+  .btn-danger { background:#ef4444; color:white; }
+  .btn-sm { padding:6px 12px; font-size:12px; }
+  .part-card { background:#0f172a; border:1px solid #334155; border-radius:10px; padding:15px; margin-bottom:12px; }
+  .part-header { display:flex; justify-content:space-between; align-items:start; margin-bottom:10px; }
+  .merchant { font-weight:bold; color:#e2e8f0; }
+  .badge { padding:3px 10px; border-radius:20px; font-size:11px; font-weight:bold; }
+  .badge-oem { background:#22c55e; color:#0f172a; }
+  .badge-alt { background:#f59e0b; color:#0f172a; }
+  .price { font-size:1.3rem; color:#22c55e; font-weight:bold; }
+  .meta { color:#94a3b8; font-size:13px; margin:4px 0; }
+  .order-item { display:flex; justify-content:space-between; align-items:center; padding:12px; background:#0f172a; border-radius:8px; margin-bottom:10px; border-right:3px solid #f59e0b; }
+  .timeline { position:relative; padding-right:30px; }
+  .timeline::before { content:""; position:absolute; right:10px; top:0; bottom:0; width:2px; background:#334155; }
+  .tl-item { position:relative; margin-bottom:20px; }
+  .tl-item::before { content:"●"; position:absolute; right:-30px; color:#334155; font-size:20px; top:-4px; }
+  .tl-item.done::before { color:#22c55e; }
+  .tl-item.current::before { color:#f59e0b; }
+  .success-msg { background:#22c55e22; border:1px solid #22c55e; color:#22c55e; padding:15px; border-radius:10px; text-align:center; margin-top:15px; }
+  .hidden { display:none; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; }
+  .row > * { flex:1; min-width:180px; }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <h1>🚗 PIÈCE CAR DZ</h1>
+  <p>منصة رقمية ذكية لقطع غيار السيارات والعجلات - النموذج الأولي</p>
+</header>
+<div class="tabs">
+  <button class="tab active" id="btn-consumer" onclick="showTab('consumer')">📱 تطبيق المستهلك</button>
+  <button class="tab" id="btn-merchant" onclick="showTab('merchant')">🏪 لوحة التاجر</button>
+  <button class="tab" id="btn-tracking" onclick="showTab('tracking')">🚚 تتبع الطلب</button>
+</div>
+<!-- تطبيق المستهلك -->
+<div id="consumer" class="screen active">
+  <div class="card">
+    <h3>🔍 الخطوة 1: تحديد المركبة</h3>
+    <div class="row">
+      <div><label>الماركة</label><select id="brand"><option>Renault</option><option>Peugeot</option><option>Volkswagen</option></select></div>
+      <div><label>الطراز</label><select id="model"><option>Clio 4</option><option>Symbol</option><option>Duster</option></select></div>
+      <div><label>السنة</label><select id="year"><option>2018</option><option>2020</option><option>2022</option></select></div>
+    </div>
+    <label>أو أدخل رقم الهيكل (VIN)</label>
+    <input type="text" id="vin" placeholder="VF1RFA00..." />
+  </div>
+
+  <div class="card">
+    <h3>⚙️ الخطوة 2: اختيار الفئة</h3>
+    <div class="grid grid-3">
+      <button class="btn" onclick="searchParts('فلاتر')">🛢️ فلاتر</button>
+      <button class="btn" onclick="searchParts('فرامل')">🛑 فرامل</button>
+      <button class="btn" onclick="searchParts('عجلات')">⭕ عجلات</button>
+      <button class="btn" onclick="searchParts('ميكانيك')">⚙️ ميكانيك</button>
+    </div>
+  </div>
+
+  <div class="card" id="results" style="display:none;">
+    <h3 id="results-title">📋 نتائج البحث</h3>
+    <div id="parts-list"></div>
+    <div class="success-msg hidden" id="order-success">✅ تم إرسال طلبك بنجاح! رقم الطلب: PC-2026-001</div>
+  </div>
+</div>
+<!-- لوحة التاجر -->
+<div id="merchant" class="screen">
+  <div class="card">
+    <h3>📊 إحصائيات اليوم</h3>
+    <div class="grid grid-3">
+      <div class="stat"><div class="num">12</div><div class="lbl">طلبية جديدة</div></div>
+      <div class="stat"><div class="num">45,600</div><div class="lbl">دج مبيعات</div></div>
+      <div class="stat"><div class="num">3</div><div class="lbl">طلبات معلقة</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>📦 الطلبيات الجديدة</h3>
+    <div class="order-item">
+      <div><div class="merchant">#PC-001 - فلتر زيت Clio 4</div><div class="meta">الكمية: 1 | 2,800 دج</div></div>
+      <div class="row"><button class="btn btn-success btn-sm">قبول</button><button class="btn btn-danger btn-sm">رفض</button></div>
+    </div>
+    <div class="order-item">
+      <div><div class="merchant">#PC-002 - طقم فرامل Peugeot 208</div><div class="meta">الكمية: 1 | 6,500 دج</div></div>
+      <div class="row"><button class="btn btn-success btn-sm">قبول</button><button class="btn btn-danger btn-sm">رفض</button></div>
+    </div>
+    <div class="order-item">
+      <div><div class="merchant">#PC-003 - عجلات 205/55 R16</div><div class="meta">الكمية: 4 | 32,000 دج</div></div>
+      <div class="row"><button class="btn btn-success btn-sm">قبول</button><button class="btn btn-danger btn-sm">رفض</button></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>📈 الأكثر طلباً هذا الأسبوع</h3>
+    <div class="meta">• فلاتر زيت (23 طلب)</div>
+    <div class="meta">• عجلات 205/55 R16 (15 طلب)</div>
+    <div class="meta">• بطاريات (11 طلب)</div>
+  </div>
+</div>
+
+<!-- تتبع الطلب -->
+<div id="tracking" class="screen">
+  <div class="card">
+    <h3>🚚 تتبع الطلب #PC-2026-001</h3>
+    <div class="timeline">
+      <div class="tl-item done"><div class="merchant">✅ تم تأكيد الطلب</div><div class="meta">اليوم 10:30</div></div>
+      <div class="tl-item done"><div class="merchant">✅ تم تجهيز الشحنة</div><div class="meta">اليوم 11:15</div></div>
+      <div class="tl-item current"><div class="merchant">🚚 قيد التوصيل</div><div class="meta">المندوب: يوسف | الوصول المتوقع: 2 ساعة</div></div>
+      <div class="tl-item"><div class="merchant">⏳ تم التسليم</div></div>
+    </div>
+    <button class="btn" style="margin-top:15px;">📞 اتصل بالمندوب</button>
+  </div>
+</div>
+</div>
+
+<script>
+function showTab(id) {
+  var screens = document.querySelectorAll('.screen');
+  for (var i = 0; i < screens.length; i++) screens[i].classList.remove('active');
+  document.getElementById(id).classList.add('active');
+
+  var tabs = document.querySelectorAll('.tab');
+  for (var j = 0; j < tabs.length; j++) tabs[j].classList.remove('active');
+  var btn = document.getElementById('btn-' + id);
+  if (btn) btn.classList.add('active');
+}
+
+var partsData = {
+  'فلاتر': [
+    {merchant:'محل النور - المسيلة', type:'OEM', price:'2,800', rating:'4.8', dist:'2.3 كم', warranty:'12 شهر'},
+    {merchant:'محل الأمل - برج', type:'بديل', price:'1,950', rating:'4.5', dist:'4.1 كم', warranty:'6 أشهر'},
+    {merchant:'محل السلام - المسيلة', type:'OEM', price:'3,100', rating:'4.2', dist:'1.8 كم', warranty:'12 شهر'}
+  ],
+  'فرامل': [
+    {merchant:'محل النور - المسيلة', type:'OEM', price:'6,500', rating:'4.7', dist:'2.3 كم', warranty:'18 شهر'},
+    {merchant:'محل التقني - برج', type:'بديل', price:'4,200', rating:'4.3', dist:'5.2 كم', warranty:'6 أشهر'}
+  ],
+  'عجلات': [
+    {merchant:'محل الإطارات - المسيلة', type:'OEM', price:'8,000', rating:'4.9', dist:'1.5 كم', warranty:'24 شهر'},
+    {merchant:'محل الأمل - برج', type:'بديل', price:'6,500', rating:'4.4', dist:'4.1 كم', warranty:'12 شهر'}
+  ],
+  'ميكانيك': [
+    {merchant:'محل السلام - المسيلة', type:'OEM', price:'12,000', rating:'4.6', dist:'1.8 كم', warranty:'12 شهر'}
+  ]
+};
+
+function searchParts(category) {
+  var results = document.getElementById('results');
+  var list = document.getElementById('parts-list');
+  var title = document.getElementById('results-title');
+  var brand = document.getElementById('brand').value;
+  var model = document.getElementById('model').value;
+
+  title.textContent = '📋 ' + category + ' - متوافق 100% مع ' + brand + ' ' + model;
+  list.innerHTML = '';
+
+  var items = partsData[category];
+  for (var i = 0; i < items.length; i++) {
+    var p = items[i];
+    var badge = (p.type === 'OEM') ? '<span class="badge badge-oem">أصلي OEM</span>' : '<span class="badge badge-alt">بديل</span>';
+    var div = document.createElement('div');
+    div.className = 'part-card';
+    div.innerHTML = '<div class="part-header"><div class="merchant">🏪 ' + p.merchant + '</div>' + badge + '</div>'
+      + '<div class="price">💰 ' + p.price + ' دج</div>'
+      + '<div class="meta">⭐ ' + p.rating + ' | 📍 ' + p.dist + ' | 🛡️ ضمان ' + p.warranty + '</div>'
+      + '<button class="btn btn-success btn-sm" style="margin-top:10px;" onclick="placeOrder()">أضف للسلة</button>';
+    list.appendChild(div);
+  }
+
+  var msg = document.getElementById('order-success');
+  if (msg) msg.classList.add('hidden');
+
+  results.style.display = 'block';
+  results.scrollIntoView({behavior:'smooth'});
+}
+
+function placeOrder() {
+  var msg = document.getElementById('order-success');
+  msg.classList.remove('hidden');
+  msg.scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
